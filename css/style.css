@@ -1,0 +1,147 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* base galaxy background */
+  background: radial-gradient(circle at top left, #1e0036, #000010 70%);
+  color: #fff;
+  overflow: hidden; /* biar animasi nggak keluar */
+  position: relative;
+}
+
+/* bintang layer 1 */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 200%;
+  height: 200%;
+  background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+  animation: stars 100s linear infinite;
+  opacity: 0.6;
+}
+
+/* bintang layer 2 */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 200%;
+  height: 200%;
+  background: transparent url("https://www.transparenttextures.com/patterns/tiny-stars.png") repeat;
+  animation: stars 200s linear infinite reverse;
+  opacity: 0.4;
+}
+
+@keyframes stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1000px); }
+}
+
+.container {
+  width: 90%;
+  max-width: 600px;
+  background: rgba(10, 10, 30, 0.85);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(200, 100, 255, 0.6);
+  backdrop-filter: blur(8px);
+  position: relative; /* supaya di atas bintang */
+  z-index: 1;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #e0aaff;
+  text-shadow: 0 0 10px #9d4edd, 0 0 20px #c77dff;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+form input, form button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+}
+
+form input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+form input::placeholder {
+  color: #aaa;
+}
+
+form button {
+  background: linear-gradient(135deg, #6a00f4, #c77dff);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: linear-gradient(135deg, #9d4edd, #ff80ff);
+  box-shadow: 0 0 10px #ff80ff, 0 0 20px #c77dff;
+}
+
+.filter {
+  margin-bottom: 15px;
+}
+
+.filter input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+#todo-list {
+  list-style: none;
+  padding: 0;
+}
+
+#todo-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(100, 0, 150, 0.6), rgba(40, 0, 60, 0.6));
+  box-shadow: 0 0 10px rgba(160, 100, 255, 0.4);
+}
+
+#todo-list li span {
+  flex: 1;
+  color: #e0d7ff;
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  background: linear-gradient(135deg, #ff80ab, #ff1744);
+  box-shadow: 0 0 10px #ff4d6d;
+}
